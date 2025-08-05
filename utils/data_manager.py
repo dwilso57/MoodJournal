@@ -57,10 +57,10 @@ class DataManager:
                     df = df.sort_values('date')
                 return df
             else:
-                return pd.DataFrame(columns=self.columns)
+                return pd.DataFrame([], columns=self.columns)
         except Exception as e:
             st.error(f"Error loading data: {str(e)}")
-            return pd.DataFrame(columns=self.columns)
+            return pd.DataFrame([], columns=self.columns)
     
     def get_entry_by_date(self, entry_date):
         """Get entry for a specific date"""
