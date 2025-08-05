@@ -61,7 +61,7 @@ def main():
             mood_emojis = {1: "😢", 2: "😕", 3: "😐", 4: "😊", 5: "😄"}
             st.markdown(f"**Mood Rating:** {existing_entry['mood']}/5 {mood_emojis.get(existing_entry['mood'], '😐')}")
             st.markdown(f"**Journal Entry:**")
-            st.text_area("", value=existing_entry['journal'], disabled=True, height=100)
+            st.text_area("Journal Entry", value=existing_entry['journal'], disabled=True, height=100, label_visibility="collapsed")
             
             if st.button("Update Today's Entry"):
                 st.session_state.update_mode = True
