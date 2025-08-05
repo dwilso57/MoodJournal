@@ -146,7 +146,8 @@ def main():
         for _, entry in recent_df.iterrows():
             with st.expander(f"{entry['date']} - Mood: {entry['mood']}/5"):
                 mood_emojis = {1: "😢", 2: "😕", 3: "😐", 4: "😊", 5: "😄"}
-                st.markdown(f"**Mood:** {entry['mood']}/5 {mood_emojis.get(entry['mood'], '😐')}")
+                mood_rating = int(entry['mood'])
+                st.markdown(f"**Mood:** {mood_rating}/5 {mood_emojis.get(mood_rating, '😐')}")
                 if entry['journal']:
                     st.markdown(f"**Journal:** {entry['journal']}")
                 else:

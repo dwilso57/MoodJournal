@@ -11,6 +11,7 @@ def create_mood_chart(df, chart_type="line"):
         return go.Figure()
     
     df_sorted = df.sort_values('date')
+    fig = None
     
     if chart_type == "line":
         fig = px.line(
@@ -38,22 +39,27 @@ def create_mood_chart(df, chart_type="line"):
             color_continuous_scale='RdYlGn'
         )
     
-    # Customize layout
-    fig.update_layout(
-        yaxis=dict(range=[0.5, 5.5], dtick=1),
-        xaxis_title="Date",
-        yaxis_title="Mood Rating",
-        hovermode='x unified'
-    )
+    if fig is not None:
+        # Customize layout
+        fig.update_layout(
+            yaxis=dict(range=[0.5, 5.5], dtick=1),
+            xaxis_title="Date",
+            yaxis_title="Mood Rating",
+            hovermode='x unified'
+        )
+        
+        # Add mood emojis to y-axis
+        fig.update_layout(
+            yaxis=dict(
+                range=[0.5, 5.5], 
+                dtick=1,
+                tickmode='array',
+                tickvals=[1, 2, 3, 4, 5],
+                ticktext=['😢 1', '😕 2', '😐 3', '😊 4', '😄 5']
+            )
+        )
     
-    # Add mood emojis to y-axis
-    fig.update_yaxis(
-        tickmode='array',
-        tickvals=[1, 2, 3, 4, 5],
-        ticktext=['😢 1', '😕 2', '😐 3', '😊 4', '😄 5']
-    )
-    
-    return fig
+    return fig if fig is not None else go.Figure()
 
 def create_mood_distribution(df):
     """Create mood distribution chart"""
